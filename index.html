@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market entry planner</title>
+<meta name="claude:search" content="A step-by-step market entry planner. You fill in a company, market size, rivals, audiences, positioning and launch plan, and a one-page strategy builds itself beside the form with a positioning map and a list of weak spots. Stone background with black and brick red. Also known as a go-to-market or marketing strategy template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Market entry planner</h1>
+  <p>Answer six sets of questions. The plan builds itself as you type.</p>
+  <div class="actions">
+    <button id="blank">Start a blank plan</button>
+    <button id="example">Load the example</button>
+    <button id="undo" hidden>Undo</button>
+  </div>
+</header>
+<nav id="steps" aria-label="Planner steps"></nav>
+<main>
+  <section id="form" aria-label="Questions"></section>
+  <section id="plan" aria-label="Your plan on a page"></section>
+</main>
+<footer>The example company, its rivals and its numbers are made up. What you type is saved only in this browser.</footer>
+
+<!-- Order matters: the data first, then the thinking, then the screen. -->
+<script src="example.js"></script>
+<script src="thinking.js"></script>
+<script src="screen.js"></script>
+</body>
+</html>

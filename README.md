@@ -4,7 +4,7 @@ A small web tool that turns the big questions behind entering a new market into 
 
 ## Try it
 
-Download the files and open `index.html` in a browser. There is nothing to install. It opens with a plan for Second Shopkeeper, a made-up service that matches people selling a small business in Toronto with people who want to buy one. A second example, Pocket Kettle, plans a tea launch in Chicago.
+**[Open the planner](https://lujessica332-svg.github.io/market-entry-planner/)** on a phone or computer. There is nothing to install. You can also download the files and open `index.html` in a browser. It opens with a plan for Second Shopkeeper, a made-up service that matches people selling a small business in Toronto with people who want to buy one. A second example, Pocket Kettle, plans a tea launch in Chicago.
 
 ## The strategy rules
 

@@ -18,7 +18,9 @@
     risks: { risk: "", response: "" }
   };
 
-  let plan = copyOf(EXAMPLE);
+  // The new name makes the Toronto plan open first, not a plan saved by the older version.
+  const SAVED_AS = "market-entry-plan-2";
+  let plan = copyOf(MY_PLAN);
   let before = null; // the plan as it was, for Undo
 
   // ---- Building blocks. "path" says which answer a box belongs to, like "brief.company".
@@ -132,7 +134,7 @@
   }
 
   // ---- Saving, in this browser only.
-  const save = () => { try { localStorage.setItem("market-entry-plan", JSON.stringify(plan)); } catch {} };
+  const save = () => { try { localStorage.setItem(SAVED_AS, JSON.stringify(plan)); } catch {} };
   const drawAll = () => { drawForm(); drawPlan(); save(); };
   function replacePlan(next) {
     before = plan;
@@ -168,6 +170,7 @@
       replacePlan(next);
     }
     if (button.id === "blank") { replacePlan(BLANK); location.hash = "brief"; }
+    if (button.id === "mine") replacePlan(MY_PLAN);
     if (button.id === "example") replacePlan(EXAMPLE);
     if (button.id === "undo") { plan = before; button.hidden = true; drawAll(); }
     if (button.id === "jump") $("plan").scrollIntoView();
@@ -178,12 +181,12 @@
   });
   addEventListener("hashchange", () => { drawForm(); $("steps").scrollIntoView(); });
 
-  // ---- Starting up: use the saved plan if there is one, otherwise the example.
+  // ---- Starting up: use the saved plan if there is one, otherwise the Toronto plan.
   function start(kept) {
-    try { plan = kept?.plan || JSON.parse(localStorage.getItem("market-entry-plan")) || plan; } catch {}
+    try { plan = kept?.[SAVED_AS] || JSON.parse(localStorage.getItem(SAVED_AS)) || plan; } catch {}
     drawAll();
   }
   const hot = window.claude?.hot; // only exists when the page is hosted on claude.ai
-  hot?.snapshot?.(() => ({ plan }));
+  hot?.snapshot?.(() => ({ [SAVED_AS]: plan }));
   if (hot?.ready) hot.ready(start); else start();
 }

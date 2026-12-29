@@ -4,7 +4,7 @@ A small web tool that turns the big questions behind entering a new market into 
 
 ## Try it
 
-Download the files and open `index.html` in a browser. There is nothing to install. It opens with a made-up company, Pocket Kettle, planning a launch in Chicago.
+Download the files and open `index.html` in a browser. There is nothing to install. It opens with a plan for Second Shopkeeper, a made-up service that matches people selling a small business in Toronto with people who want to buy one. A second example, Pocket Kettle, plans a tea launch in Chicago.
 
 ## The strategy rules
 
@@ -19,10 +19,11 @@ The rules check whether a plan agrees with itself. They can't tell whether the g
 
 | File | What it does |
 | --- | --- |
-| `example.js` | The data: the example plan and a blank one |
+| `my-plan.js` | The data: the Toronto plan |
+| `example.js` | More data: the tea example and a blank plan |
 | `thinking.js` | The strategy rules |
 | `screen.js` | Draws the page and listens for typing |
 | `index.html`, `style.css` | The page and its look |
 | `thinking.test.js` | Tests for the rules. Run `node --test` |
 
-Built with Claude Code. All companies and figures in the example are fictional, apart from Chicago's approximate population.
+Built with Claude Code. Both companies are fictional. In the Toronto plan, the CFIB survey results and the City of Toronto count of business locations are real, and the other numbers are assumptions. In the tea example, only Chicago's approximate population is real.

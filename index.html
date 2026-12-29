@@ -14,7 +14,8 @@
   <p>Answer six sets of questions. The plan builds itself as you type.</p>
   <div class="actions">
     <button id="blank">Start a blank plan</button>
-    <button id="example">Load the example</button>
+    <button id="mine">Load the Toronto plan</button>
+    <button id="example">Load the tea example</button>
     <button id="undo" hidden>Undo</button>
   </div>
 </header>
@@ -23,10 +24,11 @@
   <section id="form" aria-label="Questions"></section>
   <section id="plan" aria-label="Your plan on a page"></section>
 </main>
-<footer>The example company, its rivals and its numbers are made up. What you type is saved only in this browser.</footer>
+<footer>Both companies are made up. The Toronto plan names its real sources and marks its guesses. What you type is saved only in this browser.</footer>
 
 <!-- Order matters: the data first, then the thinking, then the screen. -->
 <script src="example.js"></script>
+<script src="my-plan.js"></script>
 <script src="thinking.js"></script>
 <script src="screen.js"></script>
 </body>

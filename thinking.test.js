@@ -4,6 +4,8 @@ const assert = require("node:assert");
 const t = require("./thinking.js");
 const { EXAMPLE, BLANK } = new Function(
   require("node:fs").readFileSync(__dirname + "/example.js", "utf8") + ";return{EXAMPLE,BLANK}")();
+const MY_PLAN = new Function(
+  require("node:fs").readFileSync(__dirname + "/my-plan.js", "utf8") + ";return MY_PLAN")();
 const example = () => structuredClone(EXAMPLE);
 
 test("market size multiplies through", () => {
@@ -34,4 +36,9 @@ test("flags a budget that doesn't reach 100%", () => {
 test("a blank plan doesn't break", () => {
   assert.ok(t.weakSpots(BLANK).length > 5);
   assert.match(t.positioning(BLANK), /\[company\]/);
+});
+test("the Toronto plan adds up and has no weak spots", () => {
+  assert.deepEqual(t.marketSize(MY_PLAN.size), { couldBuy: 4697, couldWin: 141, sales: 211378 });
+  assert.deepEqual(t.weakSpots(MY_PLAN), []);
+  assert.equal(t.closestRival(MY_PLAN.you, MY_PLAN.rivals).name, "word of mouth");
 });
